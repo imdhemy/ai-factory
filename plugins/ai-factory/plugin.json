@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-factory",
+  "version": "0.1.0",
+  "description": "Composable AI skills for pragmatic engineering.",
+  "author": {
+    "name": "Dhemy",
+    "url": "https://imdhemy.com"
+  },
+  "homepage": "https://github.com/imdhemy/ai-factory",
+  "repository": "https://github.com/imdhemy/ai-factory"
+}

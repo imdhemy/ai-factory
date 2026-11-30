@@ -1,0 +1,14 @@
+{
+  "name": "ai-factory",
+  "description": "Composable AI skills for pragmatic engineering.",
+  "owner": {
+    "name": "Dhemy"
+  },
+  "plugins": [
+    {
+      "name": "ai-factory",
+      "source": "./plugins/ai-factory",
+      "description": "Composable AI skills for pragmatic engineering."
+    }
+  ]
+}
