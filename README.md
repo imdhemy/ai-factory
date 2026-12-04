@@ -52,7 +52,6 @@ codex plugin marketplace upgrade ai-factory
 
 | Skill | Description |
 | --- | --- |
-| [hello](docs/skills/hello.md) | Outputs “Hello world”. |
 | [setup-communication](docs/skills/setup-communication.md) | Installs communication rules into CLAUDE.md / AGENTS.md. |
 
 ### Communication rules
