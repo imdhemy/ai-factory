@@ -11,7 +11,8 @@ AI Factory is a single plugin of composable AI skills, distributed to Claude Cod
 ├── plugins/ai-factory/                # The plugin (shipped to users)
 │   ├── .claude-plugin/plugin.json     # Claude Code plugin manifest
 │   ├── plugin.json                    # Codex / agent-plugins manifest
-│   └── skills/<skill>/SKILL.md        # Skills
+│   ├── skills/<skill>/SKILL.md        # Skills
+│   └── hooks/                         # Session hooks
 ├── docs/skills/<skill>.md             # End-user skill docs
 ├── .ai-factory/                       # Local AI instructions for this repo (not shipped)
 │   ├── instructions.md                # Single source
@@ -34,7 +35,7 @@ Each agent discovers the plugin through its own marketplace file at the reposito
 
 ### Plugin
 
-`plugins/ai-factory/` is the only shipped artifact. Skills live in `skills/<name>/SKILL.md` and are shared by both agents; there is no per-agent skill code.
+`plugins/ai-factory/` is the only shipped artifact. Skills live in `skills/<name>/SKILL.md` and are shared by both agents; there is no per-agent skill code. Hooks live in `hooks/` and are shared by both agents, like skills.
 
 ### Documentation
 
@@ -52,5 +53,6 @@ Adding an agent means adding an adapter directory; the publisher needs no change
 
 - Plugin name, version, and description stay in sync across both plugin manifests and both marketplaces.
 - Skills are agent-neutral.
+- Hooks are agent-neutral: `hooks.json` uses only fields both agents support, and `${CLAUDE_PLUGIN_ROOT}` for paths.
 - Edit `.ai-factory/` sources, never the published root files.
 - Every skill has a doc page in `docs/skills/` and a row in the README usage table.
