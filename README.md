@@ -53,3 +53,10 @@ codex plugin marketplace upgrade ai-factory
 | Skill | Description |
 | --- | --- |
 | [hello](docs/skills/hello.md) | Outputs “Hello world”. |
+
+### Hooks
+
+The plugin adds [communication rules](plugins/ai-factory/hooks/communication.md) to every session through a SessionStart hook.
+
+- **Claude Code:** nothing to do.
+- **Codex:** review and trust the hook after installing. Hooks only work for plugins installed manually in the Codex desktop app.
