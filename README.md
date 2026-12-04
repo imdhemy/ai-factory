@@ -53,10 +53,8 @@ codex plugin marketplace upgrade ai-factory
 | Skill | Description |
 | --- | --- |
 | [hello](docs/skills/hello.md) | Outputs “Hello world”. |
+| [setup-communication](docs/skills/setup-communication.md) | Installs communication rules into CLAUDE.md / AGENTS.md. |
 
-### Hooks
+### Communication rules
 
-The plugin adds [communication rules](plugins/ai-factory/hooks/communication.md) to every session through a hook.
-
-- **Claude Code:** nothing to do.
-- **Codex:** review and trust the hook after installing. Hooks only work for plugins installed manually in the Codex desktop app.
+Install the [communication rules](plugins/ai-factory/skills/setup-communication/communication.md) by running the `setup-communication` skill. It writes them into `CLAUDE.md` (Claude Code) and/or `AGENTS.md` (Codex), globally or per project. Rerun it to update the rules, or ask it to remove them.

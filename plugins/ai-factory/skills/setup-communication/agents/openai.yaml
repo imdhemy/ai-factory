@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Communication"
+  short_description: "Install communication rules into CLAUDE.md / AGENTS.md"
+policy:
+  allow_implicit_invocation: false
