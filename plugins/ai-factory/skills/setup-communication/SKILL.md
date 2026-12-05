@@ -1,6 +1,6 @@
 ---
 name: setup-communication
-description: Install, update, or remove AI Factory communication rules in the agent's instruction file (CLAUDE.md for Claude Code, AGENTS.md for Codex). Use when the user wants to set up, update, or remove communication rules.
+description: Install, update, or remove AI Factory communication rules in the coding client's instruction file (CLAUDE.md for Claude Code, AGENTS.md for Codex). Use when the user wants to set up, update, or remove communication rules.
 disable-model-invocation: true
 ---
 
@@ -8,10 +8,10 @@ Manage the AI Factory communication rules block in the user's agent instruction 
 
 ## Steps
 
-1. Ask which agent to configure: Claude, Codex, or both. If the user doesn't care, use the agent currently running.
+1. Ask which coding client to configure: Claude Code, Codex, or both. If the user doesn't care, use the client currently running.
 2. Ask the scope:
-   - Global: `~/.claude/CLAUDE.md` (Claude), `~/.codex/AGENTS.md` (Codex).
-   - Project: `./CLAUDE.md` (Claude), `./AGENTS.md` (Codex), at the repo root.
+   - Global: `~/.claude/CLAUDE.md` (Claude Code), `~/.codex/AGENTS.md` (Codex).
+   - Project: `./CLAUDE.md` (Claude Code), `./AGENTS.md` (Codex), at the repo root.
 3. Read the rules from `communication.md` next to this SKILL.md. It is the single source of truth; insert it verbatim.
 4. Wrap the rules in this block:
 

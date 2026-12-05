@@ -18,7 +18,7 @@ I see these as engineering problems that can be solved. AI Factory is where I tu
 
 ## Installation
 
-### Claude Code
+### Claude Code CLI
 
 ```sh
 claude plugin marketplace add imdhemy/ai-factory
@@ -27,6 +27,10 @@ claude plugin install ai-factory@ai-factory
 
 Start a new Claude Code session, or run `/reload-plugins` in an open session.
 
+### Claude Code Desktop
+
+Open the Code tab, add `imdhemy/ai-factory` as a marketplace from Plugins, then install AI Factory.
+
 ### Codex CLI
 
 ```sh
@@ -34,7 +38,13 @@ codex plugin marketplace add imdhemy/ai-factory
 codex plugin add ai-factory@ai-factory
 ```
 
+### Codex app
+
+After adding the marketplace, open the ChatGPT desktop app, select Codex, then install AI Factory from the Plugins Directory.
+
 ## Upgrading
+
+### Claude Code CLI
 
 Update Claude Code explicitly:
 
@@ -42,11 +52,21 @@ Update Claude Code explicitly:
 claude plugin update ai-factory@ai-factory
 ```
 
-Update the Codex marketplace, then start a new session or restart the desktop app:
+### Claude Code Desktop
+
+Update AI Factory from Plugins, then start a new Claude Code session.
+
+### Codex CLI
+
+Update the Codex marketplace:
 
 ```sh
 codex plugin marketplace upgrade ai-factory
 ```
+
+### Codex app
+
+Restart the ChatGPT desktop app after upgrading the marketplace.
 
 ## Usage
 
@@ -54,6 +74,10 @@ codex plugin marketplace upgrade ai-factory
 | --- | --- |
 | [setup-communication](docs/skills/setup-communication.md) | Installs communication rules into CLAUDE.md / AGENTS.md. |
 
-### Communication rules
+## License
 
-Install the [communication rules](plugins/ai-factory/skills/setup-communication/communication.md) by running the `setup-communication` skill. It writes them into `CLAUDE.md` (Claude Code) and/or `AGENTS.md` (Codex), globally or per project. Rerun it to update the rules, or ask it to remove them.
+AI Factory is released under the [MIT License](LICENSE).
+
+## Contributing
+
+See the [contribution guide](.github/CONTRIBUTING.md).

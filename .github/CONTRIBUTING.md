@@ -1,14 +1,13 @@
 # Contributing
 
-## AI instructions
+Start by publishing AI Factory's instructions for the agent you are using:
 
-Local AI agent instructions live in `.ai-factory/`. `instructions.md` is the single source; `adapters/<agent>/` maps it to each agent's entry point.
-
-Publish an adapter to the repository root:
-
-```bash
-./.ai-factory/publish.sh codex   # AGENTS.md
-./.ai-factory/publish.sh claude  # CLAUDE.md
+```sh
+./.ai-factory/publish.sh codex
+# or
+./.ai-factory/publish.sh claude
 ```
 
-Edit files under `.ai-factory/` only, then republish. Published files are git-ignored and overwritten on each publish.
+Then read the [architecture](../ARCHITECTURE.md) to understand how the project is organized.
+
+Issues are disabled. To contribute, open a pull request with your change. Explain what it does and why it is needed.
