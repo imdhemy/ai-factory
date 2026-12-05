@@ -72,7 +72,7 @@ Restart the ChatGPT desktop app after upgrading the marketplace.
 
 | Skill | Description |
 | --- | --- |
-| [setup-communication](docs/skills/setup-communication.md) | Installs communication rules into CLAUDE.md / AGENTS.md. |
+| [setup-communication](docs/skills/setup-communication.md) | Makes coding-agent responses easier to read, understand, and evaluate. |
 
 ## License
 
