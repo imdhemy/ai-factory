@@ -1,21 +1,23 @@
-# Setup Communication
+# `setup` Communication
 
-Setup Communication installs, updates, or removes the AI Factory communication rules in your agent instruction file.
+With AI coding agents, we have moved towards **conversation-driven development**. Instead of directly exploring the codebase, weighing trade-offs, making decisions, and changing code, we now do much of this through conversations.
+
+I noticed that I struggle to keep up with long AI responses. To keep moving, I sometimes skim or skip parts of them. As a result, I lose context and may miss important details I need to make good decisions. 
+
+When I force myself to read everything, I end up feeling overwhelmed and mentally tired. AI responses also often contain unnecessary information and repetition, making it harder to focus on what actually matters.
+
+## Why concise communication helps
+
+Research helps explain this problem. Working memory has a limited capacity under certain conditions. Reading technical content and evaluating decisions requires attention. A recent study also found a link between higher confidence in generative AI and less self-reported effort in critical thinking.
+
+These studies don't prove that AI weakens our thinking or define an ideal response length, but they help explain why concise communication matters.
+
+- [Working memory](https://pubmed.ncbi.nlm.nih.gov/11515286/)
+- [Reading-rate meta-analysis](https://biblio.ugent.be/publication/8647789)
+- [Critical-thinking survey](https://doi.org/10.1145/3706598.3713778)
 
 ## What it does
 
-Asks which coding client (Claude Code, Codex, or both) and which scope (global or project), then writes the rules from `communication.md` into a block delimited by `<!-- ai-factory:communication:start -->` and `<!-- ai-factory:communication:end -->`. It shows the change and asks for confirmation before writing. Content outside the block is never touched, and the block is never duplicated.
+This skill adds AI Factory's communication rules to your global or project-level instruction files. It helps your coding agent communicate in a way that is easier to read, understand, and evaluate.
 
-## Where it writes
-
-| Coding client | Global              | Project        |
-| ------ | ------------------- | -------------- |
-| Claude Code | `~/.claude/CLAUDE.md` | `./CLAUDE.md` |
-| Codex  | `~/.codex/AGENTS.md`  | `./AGENTS.md` |
-
-Project files live at the repo root. Missing files are created. Rules apply from the next new session.
-
-## Update or remove
-
-- Update: run the skill again. It replaces only the content between the markers.
-- Remove: ask the skill to remove the rules. It deletes the block, including the markers and the blank line before it.
+I recommend running it when setting up your agent or starting a new project. Run it again after updating AI Factory to get the latest communication rules.

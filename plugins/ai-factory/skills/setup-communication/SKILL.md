@@ -1,6 +1,6 @@
 ---
 name: setup-communication
-description: Install, update, or remove AI Factory communication rules in the coding client's instruction file (CLAUDE.md for Claude Code, AGENTS.md for Codex). Use when the user wants to set up, update, or remove communication rules.
+description: Set up, update, or remove AI Factory communication rules in one or more coding-client instruction files.
 disable-model-invocation: true
 ---
 
