@@ -1,20 +1,25 @@
 # AI Factory
 
-AI Factory is a collection of composable AI skills designed to help developers move faster with AI agents without compromising engineering quality.
+AI Factory is a collection of composable AI skills designed to help developers move faster with AI agents without
+compromising engineering quality.
 
 ## Why I built AI Factory
 
 <img src="./assets/img/about-dhemy.png" align="right" width="180" alt="A crocodile developer holding a coffee mug">
 
-I’m a fast developer, but not at the expense of quality. I care about clean code, maintainability, scalability, extensibility, and what makes software good in the long run.
+I’m a fast developer, but not at the expense of quality. I care about clean code, maintainability, scalability,
+extensibility, and what makes software good in the long run.
 
-I’ve been coding with AI since GitHub Copilot’s technical preview in 2021. Back then, autocomplete helped me move faster while keeping me in context and in control.
+I’ve been coding with AI since GitHub Copilot’s technical preview in 2021. Back then, autocomplete helped me move faster
+while keeping me in context and in control.
 
-AI agents changed that. Working without them would slow me down, but working with them often means spending too much time babysitting AI, catching bugs, and dealing with information overload.
+AI agents changed that. Working without them would slow me down, but working with them often means spending too much
+time babysitting AI, catching bugs, and dealing with information overload.
 
 I want the speed of AI without lowering my engineering standards or exhausting myself in the process.
 
-I see these as engineering problems that can be solved. AI Factory is where I turn those solutions into reusable skills that fit the way I engineer software and share them with others.
+I see these as engineering problems that can be solved. AI Factory is where I turn those solutions into reusable skills
+that fit the way I engineer software and share them with others.
 
 ## Installation
 
@@ -40,7 +45,8 @@ codex plugin add ai-factory@ai-factory
 
 ### Codex app
 
-After adding the marketplace, open the ChatGPT desktop app, select Codex, then install AI Factory from the Plugins Directory.
+After adding the marketplace, open the ChatGPT desktop app, select Codex, then install AI Factory from the Plugins
+Directory.
 
 ## Upgrading
 
@@ -70,9 +76,12 @@ Restart the ChatGPT desktop app after upgrading the marketplace.
 
 ## Usage
 
-| Skill | Description |
-| --- | --- |
-| [setup-communication](docs/skills/setup-communication.md) | Makes coding-agent responses easier to read, understand, and evaluate. |
+New here? Start with the [usage guide](docs/README.md).
+
+| Skill                                                     | Description                                                                           | Agents        |
+|-----------------------------------------------------------|---------------------------------------------------------------------------------------|---------------|
+| [setup-communication](docs/skills/setup-communication.md) | Makes coding-agent responses easier to read, understand, and evaluate.                | Claude, Codex |
+| [setup](docs/skills/setup.md)                             | Gives your coding agent per-project rules, guidelines and context it uses on its own. | Claude        |
 
 ## License
 
