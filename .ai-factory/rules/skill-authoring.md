@@ -1,0 +1,10 @@
+# Skill authoring
+
+Skills must be easy for a human to read, judge, and edit, and precise enough for an agent to follow.
+
+- Write clear, specific, measurable instructions: each one is something you can check happened. "Each fact cites a file and line" passes; "be thorough" fails.
+- Keep a skill short enough to fit on one screen. Move longer material to `references/`.
+- Write one instruction per bullet: imperative, one sentence.
+- State the skill's purpose in one line, and say clearly when it stops or what it hands off.
+- Let the structure follow the skill's purpose. There is no fixed skeleton.
+- Do not duplicate rules that live elsewhere, such as the communication rules. Keep each rule in one place.
