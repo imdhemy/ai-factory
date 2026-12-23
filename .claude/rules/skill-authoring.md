@@ -1,3 +1,9 @@
+---
+description: "Requires skills to be concise, measurable, and easy to read; applies when creating or editing files under the plugin's skills."
+paths:
+  - "plugins/ai-factory/skills/**"
+---
+
 # Skill authoring
 
 Skills must be easy for a human to read, judge, and edit, and precise enough for an agent to follow.

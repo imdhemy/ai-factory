@@ -13,12 +13,8 @@ AI Factory is a single plugin of composable AI skills, distributed to Claude Cod
 │   ├── plugin.json                    # Codex / agent-plugins manifest
 │   └── skills/<skill>/SKILL.md        # Skills
 ├── docs/skills/<skill>.md             # End-user skill docs
-├── .ai-factory/                       # Local AI instructions for this repo (not shipped)
-│   ├── instructions.md                # Published agent entry point
-│   ├── guidelines/                    # Baseline guidance for every task
-│   ├── rules/                         # Scoped, mandatory rules and their index
-│   ├── adapters/<agent>/              # Symlinks mapping the entry point to agent filenames
-│   └── publish.sh                     # Copies an adapter into the repo root
+├── CLAUDE.md                          # Guidance loaded every session (not shipped)
+├── .claude/rules/                     # Scoped rules and their index (not shipped)
 └── .github/CONTRIBUTING.md            # Contributor guide
 ```
 
@@ -45,15 +41,13 @@ Each coding client discovers the plugin through its own marketplace file at the 
 
 ### Local AI instructions
 
-`.ai-factory/` holds instructions for agents working on this repository, separate from the shipped plugin. `instructions.md` is the shared entry point. `guidelines/index.md` lists baseline guidance that applies to every task; `rules/index.md` maps file paths to scoped rules. Each `adapters/<agent>/` directory symlinks the entry point to the file that its coding client expects (`AGENTS.md` for Codex, `CLAUDE.md` for Claude Code). `publish.sh <agent>` copies the adapter into the root, dereferencing symlinks. Published files are git-ignored.
-
-Adding an agent means adding an adapter directory; the publisher needs no changes.
+Only Claude Code is supported for working on this repository, through its native files, separate from the shipped plugin. `CLAUDE.md` holds guidance for every task. `.claude/rules/index.md` has no `paths` frontmatter, so it loads every session and maps paths and tasks to rules; the other rule files are scoped with `paths`. The index exists because a path-scoped rule may not load when a new file is created without first reading a matching one.
 
 ## Invariants
 
 - Plugin name, version, and description stay in sync across both plugin manifests and both marketplaces.
 - Skills are agent-neutral.
 - Agent behavior (e.g. communication rules) is installed by setup skills writing marked blocks into the user's instruction files; the plugin ships no hooks.
-- Edit `.ai-factory/` sources, never the published root files.
-- Baseline guidelines apply to every task; scoped rules apply when their path globs or task keywords match.
+- Each rule's `paths` and `description` stay in sync with its row in `.claude/rules/index.md`.
+- `CLAUDE.md` applies to every task; scoped rules apply when their path globs or purpose match.
 - Every skill has a doc page in `docs/skills/` and a row in the README usage table.
