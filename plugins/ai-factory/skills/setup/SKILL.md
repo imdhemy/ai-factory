@@ -1,149 +1,85 @@
 ---
 name: setup
-description: Set up or maintain personal, untracked per-project ai-factory context.
+description: "Set up personal, untracked ai-factory rules and context for a project. Use when starting on a project, adding rules or context, or after updating AI Factory."
 disable-model-invocation: true
 ---
 
 # setup
 
-Create or maintain `~/.ai-factory/<slug>/` and load it through an untracked `CLAUDE.local.md`. Nothing is committed to
-the project.
+Set up personal rules and context for one project, without committing anything to it.
 
-Current templates date: **2026-12-17**. Bump it whenever a file in `templates/` changes. It is written to the marker as
-`templates:`.
+Templates date: **2026-12-23** <!-- Bump when a file in templates/ changes. -->
 
 ## Layout
 
 ```
+<project>/CLAUDE.local.md   # entry, loaded every session
 ~/.ai-factory/<slug>/
-  CLAUDE.md             # entry: precedence, imports of rules/, guidelines/, context/ indexes
-  rules/index.md        # loaded every session; glob → "when editing, read rule file"; keep short
+  rules/index.md            # read every session
   rules/<name>.md
-  guidelines/index.md   # loaded every session; ~30 lines max
-  guidelines/<name>.md
-  context/index.md      # loaded every session; router: Need | File
-  context/<group>.md    # one `## <Source>` section per source: Access, Scope, instructions
+  context/index.md          # read every session
+  context/<group>.md
   backups/<YYYYMMDD-HHMMSS>/
 ```
 
-## Hard rules
+## Boundaries
 
-- Never edit the project's `CLAUDE.md`, `.gitignore`, rules, or skills. Never commit, stage, or untrack files.
-- Never install CLIs, connectors, or plugins. Record status and suggest the install step.
-- Before any write, show every file to create or change and wait for explicit approval. Steps marked **(approval)**
-  apply this rule.
-- Create and update every file only from its template in this skill's `templates/`: `entry-CLAUDE.md` → `CLAUDE.md`,
-  `rules-index.md`, `rule.md`, `guidelines-index.md`, `guideline.md`, `context-index.md`, `context-source.md`. Keep each
-  file's top comment, marker lines, section order, and headings. No new sections without approval.
-- Never invent rules or guidelines. Add only what the user states.
-- Context grouping: group sources by shared system or access method (e.g. `gitlab.md` = hosting, CI, related repos;
-  `jira.md` = all boards). Aim for few files. One-off manual sources go to `manual.md`. Each source is a `## <Source>`
-  section with required `Access` and `Scope` lines, then free-form instructions.
-- Ask one topic at a time. Offer detected values as defaults to confirm or correct.
+- Get explicit approval before every write.
+- Change only the files in the layout, git's `info/exclude`, and the IDE link.
+- Do not commit, stage, or untrack files.
+- Do not install CLIs, connectors, or plugins.
+- Do not invent rules.
+- Ask about one topic at a time, with detected values as defaults.
 
-## 1. Common steps
+## Workflow
 
-1. **Locate the project:** `git rev-parse --show-toplevel`. Not a git repo: tell the user and stop.
-2. **Slug:** remote repo name, else project root basename; the user may override. Lower-case kebab-case, `[a-z0-9-]`,
-   max ~20 chars, cut at a word boundary.
-    - If `~/.ai-factory/<slug>/CLAUDE.md` exists, read its `<!-- ai-factory:project <path> -->` line. Same path: this
-      project's setup. Different path: append `-2`, `-3`, … until free or matching.
-3. **Install state:** read the marker in `~/.ai-factory/<slug>/CLAUDE.md`, or follow the import in `CLAUDE.local.md`.
-    - Marker `ai-factory:setup` present → **3. Maintenance**.
-    - None → **2. Install**.
+### 1. Locate
 
-## 2. Install flow
+- Find the project root with `git rev-parse --show-toplevel`, and stop if this is not a git repo.
+- Take the slug from `CLAUDE.local.md` if it names one, else from the remote repo name, else from the root folder name.
+- Format a new slug as `[a-z0-9-]`, at most 20 characters, cut at a word boundary.
+- Confirm the slug with the user, and if `~/.ai-factory/<slug>/` exists, show the context sources it already holds.
+- If `~/.ai-factory/<slug>/` or an `ai-factory:setup` marker in `CLAUDE.local.md` exists, read
+  `references/maintenance.md` and apply it to the steps below.
 
-1. **Tracked guard:** `git ls-files --error-unmatch CLAUDE.local.md`. If tracked, still append the import line and
-   continue the flow. Tell the user: the file is tracked, so this change shows in `git status` and must not be
-   committed. Propose untracking it (`git rm --cached CLAUDE.local.md`) and adding it to `.gitignore`; the user
-   decides. This skill doesn't run those commands. Skip the `.git/info/exclude` step in that case.
-2. **Collect context:** run **4.1–4.3**. Group the results into `context/<group>.md` files (one section per source),
-   git hosting and trackers included; the default tracker and board go in the instructions. Add one `context/index.md`
-   row per need, pointing to its group file.
-3. **Collect rules and guidelines:** ask whether the user has rules (path-specific) or guidelines (always apply) to add
-   now. Record only what they state. Guidelines: each index row is either a self-contained one-line guideline (no
-   detail file) or "When <trigger>, read `~/.ai-factory/<slug>/guidelines/<name>.md` and follow it." (names when to
-   read, doesn't summarize); keep `guidelines/index.md` at ~30 lines; a guideline that applies to certain paths → suggest
-   making it a rule. Rules: confirm the globs, relative to the project root; each row is "When <trigger>, read
-   `~/.ai-factory/<slug>/rules/<name>.md` and follow it." Use absolute `~` paths in rows.
-4. **Write (approval):**
-    - Create the layout from the templates; fill `{{slug}}`, `{{date}}` (YYYY-MM-DD), `{{templates_date}}`
-      (current templates date), `{{project_path}}`, and collected content. Empty indexes keep only their header row.
-    - Append `@~/.ai-factory/<slug>/CLAUDE.md` to `<project>/CLAUDE.local.md` (create if missing; keep content).
-    - Add `CLAUDE.local.md` to `<project>/.git/info/exclude` unless `git check-ignore -q CLAUDE.local.md` succeeds or
-      the file is tracked.
-5. **IDE link:** run **4.4**.
-6. **Report:** created paths and checks: `/memory` (lists `CLAUDE.md`, `rules/index.md`, `guidelines/index.md`,
-   `context/index.md`), `git status` (clean,
-   unless `CLAUDE.local.md` is tracked).
+### 2. Collect context
 
-## 3. Maintenance flow
+- Detect sources as described in `references/detection.md`.
+- Ask the user to confirm, remove, or add sources.
+- Group sources that share a system or access method into one file, and aim for few files.
 
-1. **Import loaded?** If the setup's content isn't in this session's context, tell the user it isn't loading and suggest
-   checking `/memory`. Continue.
-2. **Session learnings:** review this conversation for new sources of truth; boards, project keys, channels, dashboards,
-   or doc spaces used; CLIs or connectors used, installed, or missing; rules or guidelines the user stated. Map each to
-   a group-file section (plus an index row for a new need), a rule, or a guideline.
-3. **Re-detect:** run **4.1–4.3**; ask only about changes and sources whose Access is manual or not installed.
-4. **Check consistency:**
-    - Outdated templates: if the marker's `templates:` is missing or older than the current templates date, diff the
-      setup files against the current templates and propose the gaps as items. Once applied, set `templates:` to the
-      current date.
-    - Old context shape: if `context/index.md` has columns Need | Source | How to access | Scope, propose converting it
-      into an index plus group files (one `## <Source>` section per source; one index row per need).
-    - Table-shaped group files: if a `context/*.md` has a `| Source | How to access | Scope | When to use |` table,
-      propose converting each row into a `## <Source>` section (How to access → Access, When to use → instructions).
-    - Every group-file section has `Access` and `Scope` lines.
-    - Every `rules/*.md`, `guidelines/*.md`, and `context/*.md` file is listed in its index, and every index row points
-      to an existing file.
-    - `guidelines/index.md` within ~30 lines.
-    - Flag any index row that links to a file without telling the agent to read it.
-    - Every file matches its template structure (drift).
-5. **Propose:** diff per item; list findings from step 4 with a suggested fix.
-6. **Back up, then write (approval):** copy the whole `~/.ai-factory/<slug>/` (except `backups/`) to
-   `backups/<YYYYMMDD-HHMMSS>/`; apply approved items; update `updated:` in the marker line.
-7. **IDE link:** run **4.4**.
-8. **Report:** backup path, applied and skipped items.
+### 3. Collect rules
 
-## 4. Detection
+- Ask whether the user has rules to add, and record only what they state.
+- Set `trigger` to `always_on` for a rule that applies to every task, else to `model_decision`.
+- Confirm each rule's description and globs with the user.
 
-Detect candidates first, then the user confirms, removes, or adds. Record each item's access (CLI | MCP connector |
-skill | manual) and status.
+### 4. Propose
 
-### 4.1 Git hosting
+- Fill the templates in `templates/`:
+    - `entry-CLAUDE.md` → `CLAUDE.local.md`
+    - `rules-index.md` → `rules/index.md`, and `rule.md` → `rules/<name>.md`
+    - `context-index.md` → `context/index.md`, and `context-source.md` → `context/<group>.md`
+- Fill `{{templates_date}}` with the templates date above, and `{{date}}` with today as YYYY-MM-DD.
+- Keep each template's frontmatter, comments, section order, and headings.
+- Add the entry to an existing `CLAUDE.local.md`, or replace it between its `ai-factory:setup` and
+  `ai-factory:setup:end` markers.
+- Keep everything outside the markers unless the user asks to change it.
+- Ask about any existing instruction that conflicts with the entry.
+- If `git ls-files --error-unmatch CLAUDE.local.md` succeeds, warn that the file is tracked and must not be committed.
+- For a tracked file, suggest that the user runs `git rm --cached CLAUDE.local.md` and adds it to `.gitignore`.
+- Show every file to create, change, or delete, with a diff for each changed file.
+- Wait for the user to approve or skip each item.
 
-- `git remote -v`; prefer `origin`; ask if remotes point to different hosts.
-- `github.com` → GitHub (`gh`), `gitlab.com` → GitLab (`glab`), `bitbucket.org` → Bitbucket. Unknown: ask (self-hosted
-  GitHub, GitLab, other).
-- CLI: `command -v <cli>`, then `gh auth status` / `glab auth status` → installed and authenticated | not
-  authenticated | not installed.
-- Default branch: `git symbolic-ref refs/remotes/origin/HEAD`, else ask.
+### 5. Write
 
-### 4.2 Issue trackers
+- Write only the approved changes.
+- Add `CLAUDE.local.md` to the file at `git rev-parse --git-path info/exclude`, unless it is tracked or already ignored
+  (`git check-ignore -q CLAUDE.local.md`).
+- Offer the IDE link described in `references/detection.md`.
 
-- Sources: MCP tools (Jira, Linear, GitHub, GitLab), CLIs (`gh`, `glab`, `jira`, `linear`), git host issues, ticket keys
-  in `git branch -a` and `git log --oneline -50`. Several trackers allowed.
-- Scope per tracker: Jira site + project keys + boards; GitHub/GitLab repo + labels; Linear team.
-- Record the default tracker and board, and the ticket key format.
+### 6. Report
 
-### 4.3 Context sources
-
-1. Offer by category:
-    - Docs and wikis: Confluence, Notion, Google Drive
-    - Communication: Slack, Microsoft Teams
-    - Observability: Datadog, ELK/Kibana, Grafana, Sentry, New Relic, Prometheus
-    - CI/CD: GitHub Actions, GitLab CI, Jenkins
-    - Design: Figma, Miro
-    - APIs and runbooks: OpenAPI specs, Postman, runbook pages
-2. Jog memory: Where are incidents discussed? Where do specs and decisions live? Where do you check logs and alerts?
-   What gets linked in tickets? What do you open daily for this project?
-3. For each source, ask what the agent would need it for; that is its index Need. Write when and how to use it in the
-   section's instructions; for manual or not-installed sources, include the fallback (what to ask the user for).
-
-### 4.4 IDE link
-
-1. JetBrains: `~/Library/Application Support/JetBrains/<Product><version>/` (macOS); latest version per product; ask if
-   several products. VS Code: suggest adding `~/.ai-factory/<slug>` to the workspace instead. None: skip.
-2. `<config>/scratches/<slug>` already links to `~/.ai-factory/<slug>`: skip. Points elsewhere: ask.
-3. **(approval)** `ln -s ~/.ai-factory/<slug> "<config>/scratches/<slug>"`.
+- List the written and skipped changes.
+- Ask the user to start a new session and check that `/memory` lists `CLAUDE.local.md`.
+- For an untracked file, check that `git status` does not list `CLAUDE.local.md`.
