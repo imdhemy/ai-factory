@@ -4,3 +4,4 @@
 | --- | --- |
 | `plugins/ai-factory/**` | [Shipped plugin](shipped-plugin.md) |
 | `README.md` | [Root README](root-readme.md) |
+| `plugins/ai-factory/skills/**` | [Skill authoring](skill-authoring.md) |
