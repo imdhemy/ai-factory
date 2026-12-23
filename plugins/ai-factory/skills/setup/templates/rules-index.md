@@ -17,5 +17,5 @@ Add a rule: create rules/<name>.md from rule.md, then add its row.
 | Applies to (path glob) | Rule file | Purpose | Activation |
 |------------------------|-----------|---------|------------|
 
-- `always_on`: read the rule file before your first task and follow it.
+- `always_on`: read the rule file right after this index and follow it.
 - `model_decision`: read the rule file and follow it when you work on a matching path or the task fits its purpose.

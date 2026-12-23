@@ -12,10 +12,12 @@ On a conflict between project instructions and ai-factory rules, ask the user.
 
 ## Rules
 
-Before your first task, read `~/.ai-factory/{{slug}}/rules/index.md` and follow its rule selection.
+Before your first task, and again after the conversation is compacted, read `~/.ai-factory/{{slug}}/rules/index.md` and follow its rule selection. If you can't read it, tell the user before continuing.
 
 Where rules leave a choice open, find and follow a matching project pattern. Existing patterns do not override these requirements.
 
 ## Context
 
-Before your first task, read `~/.ai-factory/{{slug}}/context/index.md`. For context (git hosting, issue trackers, docs, chat, observability, and more), read the file it lists for the need and use the access method there.
+Before your first task, and again after the conversation is compacted, read `~/.ai-factory/{{slug}}/context/index.md`. If you can't read it, tell the user before continuing. For context (git hosting, issue trackers, docs, chat, observability, and more), read the file it lists for the need and use the access method there.
+
+<!-- ai-factory:setup:end -->
