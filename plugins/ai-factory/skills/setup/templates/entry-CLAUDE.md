@@ -7,20 +7,14 @@ Content belongs in ~/.ai-factory/{{slug}}/, not here.
 
 ## Precedence
 
-Project instructions > ai-factory rules and guidelines > existing code patterns.
-On a conflict between project instructions and ai-factory rules or guidelines, ask the user.
+Project instructions > ai-factory rules > existing code patterns.
+On a conflict between project instructions and ai-factory rules, ask the user.
 
 ## Rules
 
-Before your first task, read `~/.ai-factory/{{slug}}/rules/index.md`.
+Before your first task, read `~/.ai-factory/{{slug}}/rules/index.md` and follow its rule selection.
 
-Before creating or editing a file that matches a glob in it, read the listed rule file and follow it.
-
-Where guidelines and rules leave a choice open, find and follow a matching project pattern. Existing patterns do not override these requirements.
-
-## Guidelines
-
-Before your first task, read `~/.ai-factory/{{slug}}/guidelines/index.md` and always follow its guidelines.
+Where rules leave a choice open, find and follow a matching project pattern. Existing patterns do not override these requirements.
 
 ## Context
 

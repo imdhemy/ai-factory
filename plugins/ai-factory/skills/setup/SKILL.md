@@ -15,13 +15,11 @@ Current templates date: **2026-12-23**. Bump it whenever a file in `templates/` 
 ## Layout
 
 ```
-<project>/CLAUDE.local.md  # entry: precedence, instructions to read the three indexes
+<project>/CLAUDE.local.md  # entry: precedence, instructions to read the two indexes
 
 ~/.ai-factory/<slug>/
-  rules/index.md        # read every session; glob → "when editing, read rule file"; keep short
-  rules/<name>.md
-  guidelines/index.md   # read every session; ~30 lines max
-  guidelines/<name>.md
+  rules/index.md        # read every session; glob, rule file, purpose, activation; keep short
+  rules/<name>.md       # frontmatter (trigger, description), then instructions
   context/index.md      # read every session; router: Need | File
   context/<group>.md    # one `## <Source>` section per source: Access, Scope, instructions
   backups/<YYYYMMDD-HHMMSS>/
@@ -34,10 +32,9 @@ Current templates date: **2026-12-23**. Bump it whenever a file in `templates/` 
 - Before any write, show every file to create or change and wait for explicit approval. Steps marked **(approval)**
   apply this rule.
 - Create and update every file only from its template in this skill's `templates/`: `entry-CLAUDE.md` →
-  `CLAUDE.local.md`, `rules-index.md`, `rule.md`, `guidelines-index.md`, `guideline.md`, `context-index.md`,
-  `context-source.md`. Keep each file's top comment, marker lines, section order, and headings. No new sections without
-  approval.
-- Never invent rules or guidelines. Add only what the user states.
+  `CLAUDE.local.md`, `rules-index.md`, `rule.md`, `context-index.md`, `context-source.md`. Keep each file's
+  frontmatter, top comment, marker lines, section order, and headings. No new sections without approval.
+- Never invent rules. Add only what the user states.
 - Context grouping: group sources by shared system or access method (e.g. `gitlab.md` = hosting, CI, related repos;
   `jira.md` = all boards). Aim for few files. One-off manual sources go to `manual.md`. Each source is a `## <Source>`
   section with required `Access` and `Scope` lines, then free-form instructions.
@@ -62,15 +59,14 @@ Current templates date: **2026-12-23**. Bump it whenever a file in `templates/` 
 2. **Collect context:** run **4.1–4.3**. Group the results into `context/<group>.md` files (one section per source),
    git hosting and trackers included; the default tracker and board go in the instructions. Add one `context/index.md`
    row per need, pointing to its group file.
-3. **Collect rules and guidelines:** ask whether the user has rules (path-specific) or guidelines (always apply) to add
-   now. Record only what they state. Guidelines: each index row is either a self-contained one-line guideline (no
-   detail file) or "When <trigger>, read `~/.ai-factory/<slug>/guidelines/<name>.md` and follow it." (names when to
-   read, doesn't summarize); keep `guidelines/index.md` at ~30 lines; a guideline that applies to certain paths → suggest
-   making it a rule. Rules: confirm the globs, relative to the project root; each row is "When <trigger>, read
-   `~/.ai-factory/<slug>/rules/<name>.md` and follow it." Use absolute `~` paths in rows.
+3. **Collect rules:** ask whether the user has rules to add now. Record only what they state.
+    - Set `trigger` to `always_on` for a rule that applies to every task, else to `model_decision`.
+    - Write `description` as one sentence: what the rule requires and when it applies.
+    - Confirm the globs with the user, relative to the project root.
+    - Add one `rules/index.md` row per rule.
 4. **Write (approval):**
     - Create the layout from the templates; fill `{{slug}}`, `{{date}}` (YYYY-MM-DD), `{{templates_date}}`
-      (current templates date), and collected content. Empty indexes keep only their header row.
+      (current templates date), and collected content. Empty indexes have no table rows.
     - Merge the filled `entry-CLAUDE.md` into `<project>/CLAUDE.local.md` (create if missing).
     - Keep the user's existing content; ask about any instruction that conflicts with the entry.
     - Add `CLAUDE.local.md` to `<project>/.git/info/exclude` unless `git check-ignore -q CLAUDE.local.md` succeeds or
@@ -85,12 +81,14 @@ Current templates date: **2026-12-23**. Bump it whenever a file in `templates/` 
    add the entry in step 6 as in **2**, step 4. If it has the marker but its content isn't in this session's context,
    suggest checking `/memory`.
 2. **Session learnings:** review this conversation for new sources of truth; boards, project keys, channels, dashboards,
-   or doc spaces used; CLIs or connectors used, installed, or missing; rules or guidelines the user stated. Map each to
-   a group-file section (plus an index row for a new need), a rule, or a guideline.
+   or doc spaces used; CLIs or connectors used, installed, or missing; rules the user stated. Map each to
+   a group-file section (plus an index row for a new need) or a rule.
 3. **Re-detect:** run **4.1–4.3**; ask only about changes and sources whose Access is manual or not installed.
 4. **Check consistency:**
     - Old entry: if `~/.ai-factory/<slug>/CLAUDE.md` exists, propose moving the user's additions into `CLAUDE.local.md`,
       then deleting that file and the `@` line that imports it.
+    - Old guidelines: if `~/.ai-factory/<slug>/guidelines/` exists, propose converting each guideline into a rule, then
+      deleting that folder.
     - Outdated templates: if the marker's `templates:` is missing or older than the current templates date, diff the
       setup files against the current templates and propose the gaps as items. Once applied, set `templates:` to the
       current date.
@@ -99,10 +97,8 @@ Current templates date: **2026-12-23**. Bump it whenever a file in `templates/` 
     - Table-shaped group files: if a `context/*.md` has a `| Source | How to access | Scope | When to use |` table,
       propose converting each row into a `## <Source>` section (How to access → Access, When to use → instructions).
     - Every group-file section has `Access` and `Scope` lines.
-    - Every `rules/*.md`, `guidelines/*.md`, and `context/*.md` file is listed in its index, and every index row points
-      to an existing file.
-    - `guidelines/index.md` within ~30 lines.
-    - Flag any index row that links to a file without telling the agent to read it.
+    - Every `rules/*.md` and `context/*.md` file is listed in its index, and every index row points to an existing file.
+    - Every rule's `trigger` and `description` match its `rules/index.md` row.
     - Every file matches its template structure (drift).
 5. **Propose:** diff per item; list findings from step 4 with a suggested fix.
 6. **Back up, then write (approval):** copy the whole `~/.ai-factory/<slug>/` (except `backups/`) and

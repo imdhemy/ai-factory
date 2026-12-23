@@ -1,11 +1,21 @@
+---
+trigger: always_on
+description: Project rule index and rule-selection workflow.
+---
 <!--
-Rules index. Loads in every session: keep it short.
-One row per glob/rule pair. Globs are relative to the project root.
-Trigger = "When <editing or creating files matching the glob>, read `~/.ai-factory/{{slug}}/rules/<name>.md` and follow it."
-Name when to read the rule; don't summarize its content.
-A rule may appear in several rows. Every file in rules/ (except this one) must be listed.
-Add a rule: create rules/<name>.md from rule.md, then add its row(s).
+Rules index. Read in every session: keep it short.
+One row per rule file. Every file in rules/ (except this one) must be listed. No placeholder rows.
+- Applies to = globs relative to the project root, comma-separated. `**/*` for always_on; `-` if no path applies.
+- Rule file = `~/.ai-factory/{{slug}}/rules/<name>.md`
+- Purpose = the rule's description, verbatim.
+- Activation = the rule's trigger.
+Add a rule: create rules/<name>.md from rule.md, then add its row.
 -->
 
-| Applies to (path glob) | Instruction |
-|------------------------|-------------|
+# Project rules index
+
+| Applies to (path glob) | Rule file | Purpose | Activation |
+|------------------------|-----------|---------|------------|
+
+- `always_on`: read the rule file before your first task and follow it.
+- `model_decision`: read the rule file and follow it when you work on a matching path or the task fits its purpose.

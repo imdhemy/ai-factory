@@ -13,7 +13,7 @@ the setup is easier to follow and review. See [`setup` Communication](skills/set
 
 Run `/ai-factory:setup` inside your project.
 
-Once the agent communicates clearly, give it the knowledge it needs for this project: your rules, guidelines, and where
+Once the agent communicates clearly, give it the knowledge it needs for this project: your rules and where
 to find tickets, docs, and logs. See [`setup` Project Knowledge](skills/setup.md).
 
 ## 3. Work with Conversation-Driven Development

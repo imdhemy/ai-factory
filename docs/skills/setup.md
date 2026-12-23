@@ -10,8 +10,7 @@ without fighting your project's own rules or guidelines, so you get the best of 
 
 This skill sets up personal, per-project knowledge in `~/.ai-factory/<slug>/`:
 
-- **Rules:** path-specific instructions, read when editing matching files.
-- **Guidelines:** instructions that always apply.
+- **Rules:** instructions that apply to every task, or only to matching paths or tasks.
 - **Context:** where to find git hosting, tickets, docs, chat, and observability, and how to access them.
 
 If you use a JetBrains IDE, it can also symlink them into your scratch files, so you can read and edit them under
@@ -19,5 +18,5 @@ If you use a JetBrains IDE, it can also symlink them into your scratch files, so
 
 ## When & How
 
-Run `/ai-factory:setup` when you start working on a new project. Run it again to add rules, guidelines, or context, or
+Run `/ai-factory:setup` when you start working on a new project. Run it again to add rules or context, or
 after updating AI Factory. It detects outdated templates and proposes updates.
