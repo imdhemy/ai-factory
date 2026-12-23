@@ -9,19 +9,20 @@ disable-model-invocation: true
 Create or maintain `~/.ai-factory/<slug>/` and load it through an untracked `CLAUDE.local.md`. Nothing is committed to
 the project.
 
-Current templates date: **2026-12-17**. Bump it whenever a file in `templates/` changes. It is written to the marker as
+Current templates date: **2026-12-23**. Bump it whenever a file in `templates/` changes. It is written to the marker as
 `templates:`.
 
 ## Layout
 
 ```
+<project>/CLAUDE.local.md  # entry: precedence, instructions to read the three indexes
+
 ~/.ai-factory/<slug>/
-  CLAUDE.md             # entry: precedence, imports of rules/, guidelines/, context/ indexes
-  rules/index.md        # loaded every session; glob → "when editing, read rule file"; keep short
+  rules/index.md        # read every session; glob → "when editing, read rule file"; keep short
   rules/<name>.md
-  guidelines/index.md   # loaded every session; ~30 lines max
+  guidelines/index.md   # read every session; ~30 lines max
   guidelines/<name>.md
-  context/index.md      # loaded every session; router: Need | File
+  context/index.md      # read every session; router: Need | File
   context/<group>.md    # one `## <Source>` section per source: Access, Scope, instructions
   backups/<YYYYMMDD-HHMMSS>/
 ```
@@ -32,9 +33,10 @@ Current templates date: **2026-12-17**. Bump it whenever a file in `templates/` 
 - Never install CLIs, connectors, or plugins. Record status and suggest the install step.
 - Before any write, show every file to create or change and wait for explicit approval. Steps marked **(approval)**
   apply this rule.
-- Create and update every file only from its template in this skill's `templates/`: `entry-CLAUDE.md` → `CLAUDE.md`,
-  `rules-index.md`, `rule.md`, `guidelines-index.md`, `guideline.md`, `context-index.md`, `context-source.md`. Keep each
-  file's top comment, marker lines, section order, and headings. No new sections without approval.
+- Create and update every file only from its template in this skill's `templates/`: `entry-CLAUDE.md` →
+  `CLAUDE.local.md`, `rules-index.md`, `rule.md`, `guidelines-index.md`, `guideline.md`, `context-index.md`,
+  `context-source.md`. Keep each file's top comment, marker lines, section order, and headings. No new sections without
+  approval.
 - Never invent rules or guidelines. Add only what the user states.
 - Context grouping: group sources by shared system or access method (e.g. `gitlab.md` = hosting, CI, related repos;
   `jira.md` = all boards). Aim for few files. One-off manual sources go to `manual.md`. Each source is a `## <Source>`
@@ -44,17 +46,16 @@ Current templates date: **2026-12-17**. Bump it whenever a file in `templates/` 
 ## 1. Common steps
 
 1. **Locate the project:** `git rev-parse --show-toplevel`. Not a git repo: tell the user and stop.
-2. **Slug:** remote repo name, else project root basename; the user may override. Lower-case kebab-case, `[a-z0-9-]`,
-   max ~20 chars, cut at a word boundary.
-    - If `~/.ai-factory/<slug>/CLAUDE.md` exists, read its `<!-- ai-factory:project <path> -->` line. Same path: this
-      project's setup. Different path: append `-2`, `-3`, … until free or matching.
-3. **Install state:** read the marker in `~/.ai-factory/<slug>/CLAUDE.md`, or follow the import in `CLAUDE.local.md`.
-    - Marker `ai-factory:setup` present → **3. Maintenance**.
-    - None → **2. Install**.
+2. **Slug:** the slug `CLAUDE.local.md` already names, else remote repo name, else project root basename; the user may
+   override. Lower-case kebab-case, `[a-z0-9-]`, max ~20 chars, cut at a word boundary.
+    - If `~/.ai-factory/<slug>/` exists, reuse it.
+3. **Install state:**
+    - `CLAUDE.local.md` has an `ai-factory:setup` marker, or `~/.ai-factory/<slug>/` exists → **3. Maintenance**.
+    - Neither → **2. Install**.
 
 ## 2. Install flow
 
-1. **Tracked guard:** `git ls-files --error-unmatch CLAUDE.local.md`. If tracked, still append the import line and
+1. **Tracked guard:** `git ls-files --error-unmatch CLAUDE.local.md`. If tracked, still write the entry and
    continue the flow. Tell the user: the file is tracked, so this change shows in `git status` and must not be
    committed. Propose untracking it (`git rm --cached CLAUDE.local.md`) and adding it to `.gitignore`; the user
    decides. This skill doesn't run those commands. Skip the `.git/info/exclude` step in that case.
@@ -69,24 +70,27 @@ Current templates date: **2026-12-17**. Bump it whenever a file in `templates/` 
    `~/.ai-factory/<slug>/rules/<name>.md` and follow it." Use absolute `~` paths in rows.
 4. **Write (approval):**
     - Create the layout from the templates; fill `{{slug}}`, `{{date}}` (YYYY-MM-DD), `{{templates_date}}`
-      (current templates date), `{{project_path}}`, and collected content. Empty indexes keep only their header row.
-    - Append `@~/.ai-factory/<slug>/CLAUDE.md` to `<project>/CLAUDE.local.md` (create if missing; keep content).
+      (current templates date), and collected content. Empty indexes keep only their header row.
+    - Merge the filled `entry-CLAUDE.md` into `<project>/CLAUDE.local.md` (create if missing).
+    - Keep the user's existing content; ask about any instruction that conflicts with the entry.
     - Add `CLAUDE.local.md` to `<project>/.git/info/exclude` unless `git check-ignore -q CLAUDE.local.md` succeeds or
       the file is tracked.
 5. **IDE link:** run **4.4**.
-6. **Report:** created paths and checks: `/memory` (lists `CLAUDE.md`, `rules/index.md`, `guidelines/index.md`,
-   `context/index.md`), `git status` (clean,
+6. **Report:** created paths and checks: `/memory` (lists `CLAUDE.local.md`), `git status` (clean,
    unless `CLAUDE.local.md` is tracked).
 
 ## 3. Maintenance flow
 
-1. **Import loaded?** If the setup's content isn't in this session's context, tell the user it isn't loading and suggest
-   checking `/memory`. Continue.
+1. **Entry present?** If `CLAUDE.local.md` has no `ai-factory:setup` marker, run the tracked guard (**2**, step 1) and
+   add the entry in step 6 as in **2**, step 4. If it has the marker but its content isn't in this session's context,
+   suggest checking `/memory`.
 2. **Session learnings:** review this conversation for new sources of truth; boards, project keys, channels, dashboards,
    or doc spaces used; CLIs or connectors used, installed, or missing; rules or guidelines the user stated. Map each to
    a group-file section (plus an index row for a new need), a rule, or a guideline.
 3. **Re-detect:** run **4.1–4.3**; ask only about changes and sources whose Access is manual or not installed.
 4. **Check consistency:**
+    - Old entry: if `~/.ai-factory/<slug>/CLAUDE.md` exists, propose moving the user's additions into `CLAUDE.local.md`,
+      then deleting that file and the `@` line that imports it.
     - Outdated templates: if the marker's `templates:` is missing or older than the current templates date, diff the
       setup files against the current templates and propose the gaps as items. Once applied, set `templates:` to the
       current date.
@@ -101,8 +105,8 @@ Current templates date: **2026-12-17**. Bump it whenever a file in `templates/` 
     - Flag any index row that links to a file without telling the agent to read it.
     - Every file matches its template structure (drift).
 5. **Propose:** diff per item; list findings from step 4 with a suggested fix.
-6. **Back up, then write (approval):** copy the whole `~/.ai-factory/<slug>/` (except `backups/`) to
-   `backups/<YYYYMMDD-HHMMSS>/`; apply approved items; update `updated:` in the marker line.
+6. **Back up, then write (approval):** copy the whole `~/.ai-factory/<slug>/` (except `backups/`) and
+   `CLAUDE.local.md` to `backups/<YYYYMMDD-HHMMSS>/`; apply approved items; update `updated:` in the marker line.
 7. **IDE link:** run **4.4**.
 8. **Report:** backup path, applied and skipped items.
 
