@@ -1,6 +1,6 @@
 ---
 name: setup-communication
-description: Set up, update, or remove AI Factory communication rules in one or more coding-client instruction files.
+description: "Set up, update, or remove AI Factory communication rules in your coding clients' instruction files. Use when agent replies are hard to read, or to change or remove the rules."
 disable-model-invocation: true
 ---
 

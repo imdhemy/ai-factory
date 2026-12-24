@@ -21,7 +21,8 @@ Execute a bounded change.
 - Work in one small iteration at a time.
 - Keep changes reviewable.
 - When behavior changes, start with writing tests, then implement the code that makes them pass.
-- Don't patch existing source or test code, maintain, tidy-first then make the change.
+- Make each change read as part of the whole source or test file, not as a patch.
+- Tidy first when the structure blocks the change, then make the change.
 - Keep tests focused on behavior, not implementation.
 - Suggest targeted validation commands instead of running them automatically, unless the slice asks to run them.
 - Stop if the task needs design decisions.
@@ -30,15 +31,16 @@ Execute a bounded change.
 
 - Delegate every iteration to a subagent by default, when one is available.
 - Give the subagent the slice, its boundaries, and what is out of scope.
-- Judge how much design judgment the iteration needs: boilerplate, mechanical edits, and well-scoped tests need less;
-  ambiguous trade-offs, multi-file reasoning, or architectural judgment need more.
-- Pick the model that reaches a correct result at the lowest total time and token cost — weigh time-to-correct-result
-  and cost together, not just a model's raw speed or price, since a wrong result that needs rework costs more in both
-  time and tokens than picking the right model up front. Staying on the current session's model is a valid outcome when
-  nothing cheaper or faster would reliably succeed on the first attempt.
+- Judge how much design judgment the iteration needs before picking a model.
+- Expect boilerplate, mechanical edits, and well-scoped tests to need less.
+- Expect ambiguous trade-offs, multi-file reasoning, and architectural judgment to need more.
+- Pick the model that reaches a correct result at the lowest total time and token cost.
+- Weigh time and cost together, including rework, not just a model's raw speed or price.
+- Stay on the current session's model when nothing cheaper or faster would reliably succeed on the first attempt.
 - State the chosen model and one line of reasoning before delegating.
-- If a delegated iteration comes back wrong, review it yourself, point out the specific issues, and send it back to the
-  same model with corrective guidance. Allow up to 2 attempts on the same model before escalating to a stronger model.
+- If a delegated iteration comes back wrong, review it yourself and point out the specific issues.
+- Send it back to the same model with corrective guidance.
+- Escalate to a stronger model after 2 failed attempts on the same model.
 
 ## Iteration budget
 
