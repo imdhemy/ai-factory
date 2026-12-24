@@ -5,7 +5,7 @@ description: "Answer named questions with evidence from code and project sources
 
 # facts
 
-Answer named questions with evidence so `/direction` can decide.
+Answer named questions with evidence.
 
 ## Skill boundary
 
@@ -38,4 +38,4 @@ For each question, briefly:
 ## Handoff
 
 - Stop when every question is answered or marked `unknown`.
-- Ask the user to run `/direction` with the findings.
+- If the facts feed a decision, suggest `/direction`.

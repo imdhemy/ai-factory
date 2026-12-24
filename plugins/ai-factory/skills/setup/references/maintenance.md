@@ -18,6 +18,7 @@ Propose a fix for each check that fails:
 - Every file in the layout matches its template's structure.
 - Every `rules/*.md` and `context/*.md` file is listed in its index, and every index row points to an existing file.
 - Every rule's `trigger` and `description` match its `rules/index.md` row.
+- Every rule's `description` says when to read the rule, not what it requires.
 - `~/.ai-factory/<slug>/` has no `CLAUDE.md` or `guidelines/` left from an older version.
 
 Fix with these limits:

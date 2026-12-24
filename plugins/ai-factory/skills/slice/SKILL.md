@@ -1,11 +1,11 @@
 ---
 name: slice
-description: "Turn a direction handoff into small, reviewable slices. Use after `/direction` when the user wants a plan or steps, before `/implement`."
+description: "Turn a chosen direction into small, reviewable slices. Use when the user wants a plan, steps, or delivery slices before implementing."
 ---
 
 # slice
 
-Turn a `Direction handoff` into small slices that a cheaper agent can implement one at a time.
+Turn a chosen direction into small slices that are ready to implement.
 
 ## Skill boundary
 
@@ -16,28 +16,32 @@ Turn a `Direction handoff` into small slices that a cheaper agent can implement 
 
 ## Workflow
 
-- Work from the facts in the `Direction handoff`.
-- Read code only to place each change in a slice.
-- Do not investigate or resolve open questions.
+- Start from the chosen direction.
+- Do not reopen broad exploration unless a blocker makes the slices unsafe.
+- Define the goal and implementation scope.
+- Identify boundaries and responsibilities.
+- Identify the likely files to change.
+- Make execution order explicit.
 - Break the work into small slices that follow `/craft` principles.
-- Keep every slice within the handoff's boundaries.
-
-## Gap gate
-
-- If a blocking question or missing fact appears, do not write slices.
-- Do not ask the user to resolve the gap here.
-- Output only the goal and the gaps, then ask the user to return to `/direction`.
+- Call out risks and assumptions.
+- Stop if a question could change the direction, scope, or boundaries.
+- When you stop, output only the goal and the blocking questions, and suggest `/direction`.
 
 ## Output
 
-When no gap blocks, output these sections in this exact order:
+Use these sections in this order:
 
 1. `Goal`: one or two lines.
-2. `Check along the way`: each non-blocking item to verify, tied to the slice that checks it.
-3. `Slices`: in execution order, each with its files, its tests when behavior changes, and a `Done when`.
+2. `Check along the way`: each risk and assumption, tied to the slice that checks it.
+3. `Slices`: in execution order, each with:
+   - what changes, in one or two sentences
+   - its likely files
+   - its test names, when behavior changes
 4. `Validation`: targeted commands to suggest.
 5. `Out of scope`: what the slices exclude.
-6. `Handoff for /implement`: what to implement first and what it needs to know.
+6. `Handoff for /implement`: where to start and what it needs to know.
+
+Describe the change, not the code: no snippets or line-by-line edits.
 
 ## Handoff
 

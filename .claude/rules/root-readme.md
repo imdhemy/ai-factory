@@ -1,5 +1,5 @@
 ---
-description: "Limits the repo-root README.md to a fixed set of sections; applies when creating or editing it."
+description: "Read when creating or editing the repo-root README.md, or deciding whether content belongs in it."
 paths:
   - "README.md"
 ---

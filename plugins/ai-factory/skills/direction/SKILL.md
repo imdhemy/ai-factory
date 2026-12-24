@@ -1,6 +1,6 @@
 ---
 name: direction
-description: "Choose a technical direction through conversation. Use for architecture, approach, trade-offs, scope, or PR shape, before `/slice`."
+description: "Choose a technical direction through conversation. Use for architecture, approach, trade-offs, scope, or PR shape, before slicing or implementing."
 ---
 
 # direction
@@ -10,12 +10,11 @@ Choose a direction through collaborative technical exploration.
 ## Skill boundary
 
 - Stay in exploration and decision support.
-- Do not create an implementation-ready plan.
+- Do not break the work into slices.
+- Do not produce a full project plan.
 - Do not implement.
-- Do not explore code or sources yourself; work from facts the user brings back, from `/facts` or their own knowledge.
-- When a decision needs a fact, name the specific open questions and ask the user to run `/facts` with them.
 - If the user already has a chosen direction and wants execution detail, ask them to run `/slice`.
-- If the user wants code changes, ask them to run `/implement`.
+- If the user wants the change made, ask them to run `/implement`.
 
 ## Workflow
 
@@ -27,6 +26,9 @@ Choose a direction through collaborative technical exploration.
   - migration, compatibility, or operational trade-off
   - team alignment or responsibility question
   - AI-assisted work drifting ahead of evidence
+- Read the code and sources the decision depends on.
+- Cite the evidence for each fact you rely on.
+- Ask the user only for what you cannot look up, such as intent, priorities, and constraints.
 - Ask at most one sharp question at a time when the next useful move is unclear.
 - Surface the real constraints: reversibility, blast radius, feedback loops, time pressure, reviewability, user impact,
   and team ownership.
@@ -34,7 +36,8 @@ Choose a direction through collaborative technical exploration.
 - Challenge speculative abstractions, mixed changes, and decisions made before feedback exists.
 - Prefer Kent Beck-inspired moves: small steps, tests first when behavior matters, tidy-first when structure blocks
   progress, and learning over certainty.
-- Iterate as a teammate with the user and `/facts` until the user confirms a decision and no blocking question is open.
+- Iterate as a teammate until the user makes or confirms a decision.
+- Stop exploring once there is enough evidence to make a reasonable recommendation.
 
 ## Decision shape
 
@@ -48,18 +51,21 @@ When useful, organize the conversation around:
 
 ## Exit condition
 
-When the user has chosen a direction and no blocking question is open, end with a concise `Direction handoff` suitable
-for `/slice`:
+- Before the handoff, check every assumption the direction relies on that you can look up.
+- Treat a question as blocking if its answer could change the direction, scope, or boundaries.
+- Do not hand off while a blocking question is open.
+- Write the handoff so it makes sense in a fresh conversation.
+
+When the user has chosen a direction, end with a concise `Direction handoff` suitable for `/slice`:
 
 - chosen direction
 - goal
 - key constraints
-- key facts the decision relies on, each with its evidence as reported by `/facts`
+- key facts, each with its evidence
 - rejected alternatives and why
-- assumptions
-- questions, split into `Resolved` (with the answer) and `To verify during slices` (non-blocking, with the slice or step
-  that checks it)
-- boundaries for the plan
+- assumptions and risks
+- how to verify each assumption and risk during the work
+- boundaries for the slices
 
 ## Tone
 
@@ -71,4 +77,3 @@ for `/slice`:
 ## Do not
 
 - Do not turn the decision into a large framework by default.
-- Do not force a final answer before the user accepts the direction.

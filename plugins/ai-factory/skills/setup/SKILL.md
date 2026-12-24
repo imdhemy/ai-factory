@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Set up personal rules and context for one project, without committing anything to it.
 
-Templates date: **2026-12-23** <!-- Bump when a file in templates/ changes. -->
+Templates date: **2026-12-24** <!-- Bump when a file in templates/ changes. -->
 
 ## Layout
 
@@ -52,6 +52,7 @@ Templates date: **2026-12-23** <!-- Bump when a file in templates/ changes. -->
 
 - Ask whether the user has rules to add, and record only what they state.
 - Set `trigger` to `always_on` for a rule that applies to every task, else to `model_decision`.
+- Write each rule's description as when to read it, not what it requires.
 - Confirm each rule's description and globs with the user.
 
 ### 4. Propose
