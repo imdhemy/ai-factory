@@ -49,5 +49,5 @@ Only Claude Code is supported for working on this repository, through its native
 - Skills are agent-neutral.
 - Agent behavior (e.g. communication rules) is installed by setup skills writing marked blocks into the user's instruction files; the plugin ships no hooks.
 - Each rule's `paths` and `description` stay in sync with its row in `.claude/rules/index.md`.
-- `CLAUDE.md` applies to every task; scoped rules apply when their path globs or purpose match.
+- `CLAUDE.md` applies to every task; scoped rules apply when their path globs or `Read when` match.
 - Every skill has a doc page in `docs/skills/` and a row in the README usage table.

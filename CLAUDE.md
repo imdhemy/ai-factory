@@ -17,4 +17,5 @@
 ## Maintaining guidance
 
 - Edit rules in `.claude/rules/`.
+- Write a rule's `description` as when to read it, not what it requires.
 - When adding, removing, or rescoping a rule, keep its `paths` and `description` frontmatter in sync with its row in `index.md`.
