@@ -1,11 +1,11 @@
 ---
 name: implement
-description: "Build an approved slice with narrow, tested changes. Use when a slice or a clearly scoped change is ready to code."
+description: "Execute an approved slice or a clearly scoped change: code, commands, docs, or config. Use when the user wants to start, continue, or run slices."
 ---
 
 # implement
 
-Implement a bounded change.
+Execute a bounded change.
 
 ## Skill boundary
 
@@ -15,20 +15,21 @@ Implement a bounded change.
 
 ## Workflow
 
-- Implement an approved plan or a clearly bounded change.
+- Execute an approved slice or a clearly bounded change.
 - Read only the files needed for the current task.
 - Keep edits narrow and directly tied to the requested change.
 - Work in one small iteration at a time.
 - Keep changes reviewable.
-- Start with writing tests, then implement the code that makes them pass.
+- When behavior changes, start with writing tests, then implement the code that makes them pass.
 - Don't patch existing source or test code, maintain, tidy-first then make the change.
 - Keep tests focused on behavior, not implementation.
-- Suggest targeted validation commands instead of running them automatically.
+- Suggest targeted validation commands instead of running them automatically, unless the slice asks to run them.
 - Stop if the task needs design decisions.
 
 ## Delegation
 
-- Delegate every iteration to a subagent via the Agent tool by default; don't implement inline.
+- Delegate every iteration to a subagent by default, when one is available.
+- Give the subagent the slice, its boundaries, and what is out of scope.
 - Judge how much design judgment the iteration needs: boilerplate, mechanical edits, and well-scoped tests need less;
   ambiguous trade-offs, multi-file reasoning, or architectural judgment need more.
 - Pick the model that reaches a correct result at the lowest total time and token cost — weigh time-to-correct-result
@@ -43,11 +44,13 @@ Implement a bounded change.
 
 After each iteration:
 
+- compare the result with the slice
+- undo anything this iteration added that the slice didn't ask for, and report it
 - summarize changed files
 - explain what changed
 - suggest targeted validation commands
 - stop unless the next step is clearly within the same small scope
-- List cleanup ideas as follow-up candidates.
+- list cleanup ideas as follow-up candidates
 
 ## Do not
 
