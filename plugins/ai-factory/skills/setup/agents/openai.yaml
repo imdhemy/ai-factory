@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup"
+  short_description: "Set up personal project rules and context"
+policy:
+  allow_implicit_invocation: false
