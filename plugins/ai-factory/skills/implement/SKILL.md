@@ -20,10 +20,12 @@ Execute a bounded change.
 - Keep edits narrow and directly tied to the requested change.
 - Work in one small iteration at a time.
 - Keep changes reviewable.
+- Before adding a test, check whether an existing test can be updated or extended to cover the change.
 - When behavior changes, start with writing tests, then implement the code that makes them pass.
 - Make each change read as part of the whole source or test file, not as a patch.
 - Tidy first when the structure blocks the change, then make the change.
 - Keep tests focused on behavior, not implementation.
+- Name test cases in plain English that describes the behavior, so the test file reads as documentation for its unit.
 - Suggest targeted validation commands instead of running them automatically, unless the slice asks to run them.
 - Stop if the task needs design decisions.
 
