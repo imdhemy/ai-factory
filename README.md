@@ -81,8 +81,8 @@ New here? Start with the [usage guide](docs/README.md).
 | Skill                                                     | Description                                                                           | Agents        |
 |-----------------------------------------------------------|---------------------------------------------------------------------------------------|---------------|
 | [setup-communication](docs/skills/setup-communication.md) | Makes coding-agent responses easier to read, understand, and evaluate.                | Claude, Codex |
-| [setup](docs/skills/setup.md)                             | Gives your coding agent per-project rules and context it uses on its own.             | Claude        |
-| [Conversation-Driven Development](docs/conversation-driven-development.md) | A skill collection for working with agents like a colleague: facts, direction, slices, and small reviewed steps. | Claude |
+| [setup](docs/skills/setup.md)                             | Gives your coding agent per-project rules and context it uses on its own.             | Claude, Codex |
+| [Conversation-Driven Development](docs/conversation-driven-development.md) | A skill collection for working with agents like a colleague: facts, direction, slices, and small reviewed steps. | Claude, Codex |
 
 ## License
 

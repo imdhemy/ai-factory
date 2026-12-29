@@ -1,7 +1,7 @@
 <!-- ai-factory:setup | templates: {{templates_date}} | slug: {{slug}} | updated: {{date}} -->
 <!--
 Entry file. It loads in every session: keep it short.
-Edit only via /ai-factory:setup. Keep the marker lines and section order.
+Edit only with the ai-factory setup skill. Keep the marker lines and section order.
 The rules and context tables live here; rule text and source details live in ~/.ai-factory/{{slug}}/.
 In both tables, every row points to an existing file, every file in rules/ and context/ has a row, and no row is a
 placeholder.

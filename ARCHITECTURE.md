@@ -31,7 +31,7 @@ Each coding client discovers the plugin through its own marketplace file at the 
 
 ### Plugin
 
-`plugins/ai-factory/` is the only shipped artifact. Skills live in `skills/<name>/SKILL.md` and are shared by both agents; there is no per-agent skill code.
+`plugins/ai-factory/` is the only shipped artifact. Skills live in `skills/<name>/SKILL.md` and are shared by both agents.
 
 ### Documentation
 
@@ -46,7 +46,7 @@ Only Claude Code is supported for working on this repository, through its native
 ## Invariants
 
 - Plugin name, version, and description stay in sync across both plugin manifests and both marketplaces.
-- Skills are agent-neutral.
+- Skills are shared; vendor-specific instructions live in separate files.
 - Agent behavior (e.g. communication rules) is installed by setup skills writing marked blocks into the user's instruction files; the plugin ships no hooks.
 - Each rule's `paths` and `description` stay in sync with its row in the rules table in `CLAUDE.md`.
 - `CLAUDE.md` applies to every task; scoped rules apply when their path globs or `Read when` match.

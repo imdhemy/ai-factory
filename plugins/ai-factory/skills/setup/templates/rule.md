@@ -3,7 +3,7 @@ trigger: {{trigger}}
 description: "{{description}}"
 ---
 <!--
-One rule file. Keep the frontmatter in sync with its row in the rules table in CLAUDE.local.md.
+One rule file. Keep the frontmatter in sync with its row in the rules table in the entry file.
 trigger = always_on (every task) or model_decision (a matching path, or a task that fits the description).
 description = one sentence: when to read the rule, not what it requires. Name the tasks and words that should trigger it,
 e.g. "Read when adding or changing a database migration." The requirements belong in the body.
