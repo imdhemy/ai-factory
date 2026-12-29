@@ -17,9 +17,9 @@ Answer named questions with evidence.
 
 ## Sources
 
-- Read the project's `context/index.md` first to pick the source and access for each question.
-- If `context/index.md` does not exist, say that `/setup` hasn't been run and continue with the code.
-- If `context/` lacks a source a question needs, name the missing source and suggest `/setup`.
+- Pick each question's source from the context table in the project's instructions, and read its file for the access method.
+- If the project's instructions have no context table, say that `/setup` hasn't been run and continue with the code.
+- If the context table lacks a source a question needs, name the missing source and suggest `/setup`.
 
 ## Evidence
 

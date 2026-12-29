@@ -8,16 +8,14 @@ disable-model-invocation: true
 
 Set up personal rules and context for one project, without committing anything to it.
 
-Templates date: **2026-12-24** <!-- Bump when a file in templates/ changes. -->
+Templates date: **2026-12-29** <!-- Bump when a file in templates/ changes. -->
 
 ## Layout
 
 ```
-<project>/CLAUDE.local.md   # entry, loaded every session
+<project>/CLAUDE.local.md   # entry with the rules and context tables, loaded every session
 ~/.ai-factory/<slug>/
-  rules/index.md            # read every session
   rules/<name>.md
-  context/index.md          # read every session
   context/<group>.md
   backups/<YYYYMMDD-HHMMSS>/
 ```
@@ -58,9 +56,9 @@ Templates date: **2026-12-24** <!-- Bump when a file in templates/ changes. -->
 ### 4. Propose
 
 - Fill the templates in `templates/`:
-    - `entry-CLAUDE.md` → `CLAUDE.local.md`
-    - `rules-index.md` → `rules/index.md`, and `rule.md` → `rules/<name>.md`
-    - `context-index.md` → `context/index.md`, and `context-source.md` → `context/<group>.md`
+    - `entry-CLAUDE.md` → `CLAUDE.local.md`, with a table row for each rule file and each context need
+    - `rule.md` → `rules/<name>.md`
+    - `context-source.md` → `context/<group>.md`
 - Fill `{{templates_date}}` with the templates date above, and `{{date}}` with today as YYYY-MM-DD.
 - Keep each template's frontmatter, comments, section order, and headings.
 - Add the entry to an existing `CLAUDE.local.md`, or replace it between its `ai-factory:setup` and
