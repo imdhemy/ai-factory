@@ -29,7 +29,7 @@ install step.
     - APIs and runbooks: OpenAPI specs, Postman, runbook pages
 - Ask where incidents are discussed, where specs and decisions live, and where logs and alerts are checked.
 - Ask what gets linked in tickets, and what the user opens daily for this project.
-- Ask what the agent would need each source for, and use the answer as its Need in `context/index.md`.
+- Ask what the agent would need each source for, and use the answer as its Need in the context table.
 - For a manual or not-installed source, record what to ask the user for.
 
 ## IDE link
