@@ -18,71 +18,48 @@ time babysitting AI, catching bugs, and dealing with information overload.
 
 I want the speed of AI without lowering my engineering standards or exhausting myself in the process.
 
-I see these as engineering problems that can be solved. AI Factory is where I turn those solutions into reusable skills
-that fit the way I engineer software and share them with others.
-
 ## Installation
 
-### Claude Code CLI
+Claude Code:
 
 ```sh
 claude plugin marketplace add imdhemy/ai-factory
 claude plugin install ai-factory@ai-factory
 ```
 
-Start a new Claude Code session, or run `/reload-plugins` in an open session.
-
-### Claude Code Desktop
-
-Open the Code tab, add `imdhemy/ai-factory` as a marketplace from Plugins, then install AI Factory.
-
-### Codex CLI
+Codex:
 
 ```sh
 codex plugin marketplace add imdhemy/ai-factory
 codex plugin add ai-factory@ai-factory
 ```
 
-### Codex app
+Then start a new session.
 
-After adding the marketplace, open the ChatGPT desktop app, select Codex, then install AI Factory from the Plugins
-Directory.
-
-## Upgrading
-
-### Claude Code CLI
-
-Update Claude Code explicitly:
+Codex updates on its own. Claude Code doesn't: in a terminal session, run `/plugin`, open Marketplaces, select `ai-factory`, and enable auto-update. Or update by hand:
 
 ```sh
+claude plugin marketplace update ai-factory
 claude plugin update ai-factory@ai-factory
 ```
 
-### Claude Code Desktop
+## Getting started
 
-Update AI Factory from Plugins, then start a new Claude Code session.
+Once you install the plugin, set up the [communication style](docs/skills/setup-communication.md) with `/ai-factory:setup-communication`, so your agent's replies are easier to read and judge. It applies to all your projects.
 
-### Codex CLI
+Then run [`/ai-factory:setup`](docs/skills/setup.md) in each project. Your agent learns your rules and where to find tickets, docs, and logs.
 
-Update the Codex marketplace:
+Run both again after you upgrade AI Factory.
 
-```sh
-codex plugin marketplace upgrade ai-factory
-```
-
-### Codex app
-
-Restart the ChatGPT desktop app after upgrading the marketplace.
+After that, [Conversation-Driven Development](docs/conversation-driven-development.md) is your day-to-day work. You lead, the agent brings facts and pushes back, and you build in small steps you can review. The [usage guide](docs/README.md) has the details.
 
 ## Usage
 
-New here? Start with the [usage guide](docs/README.md).
-
-| Skill                                                     | Description                                                                           | Agents        |
-|-----------------------------------------------------------|---------------------------------------------------------------------------------------|---------------|
-| [setup-communication](docs/skills/setup-communication.md) | Makes coding-agent responses easier to read, understand, and evaluate.                | Claude, Codex |
-| [setup](docs/skills/setup.md)                             | Gives your coding agent per-project rules and context it uses on its own.             | Claude        |
-| [Conversation-Driven Development](docs/conversation-driven-development.md) | A skill collection for working with agents like a colleague: facts, direction, slices, and small reviewed steps. | Claude |
+| Skill                                                                      | Description                                                                                                      | Claude | Codex |
+|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|:------:|:-----:|
+| [setup-communication](docs/skills/setup-communication.md)                  | Makes coding-agent responses easier to read, understand, and evaluate.                                           |  Yes   |  Yes  |
+| [setup](docs/skills/setup.md)                                              | Gives your coding agent per-project rules and context it uses on its own.                                        |  Yes   |  No   |
+| [Conversation-Driven Development](docs/conversation-driven-development.md) | A skill collection for working with agents like a colleague: facts, direction, slices, and small reviewed steps. |  Yes   |  No   |
 
 ## License
 
