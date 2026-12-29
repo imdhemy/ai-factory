@@ -36,7 +36,9 @@ Use these sections in this order:
 3. `Slices`: in execution order, each with:
    - what changes, in one or two sentences
    - its likely files
-   - its test names, when behavior changes
+   - the existing tests it extends, when behavior changes
+   - its test names, when behavior changes: each describes a behavior in plain English, so the test file reads as
+     documentation for the unit it tests
 4. `Validation`: targeted commands to suggest.
 5. `Out of scope`: what the slices exclude.
 6. `Handoff for /implement`: where to start and what it needs to know.
