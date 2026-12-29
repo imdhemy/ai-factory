@@ -1,7 +1,5 @@
 # Conversation-Driven Development
 
-![A green crocodile leading three small robots at one desk](../assets/img/cdd.png)
-
 Work with AI agents the way you work with colleagues at your desk. You lead, they bring the facts and push back, and you
 decide together, one slice at a time. You talk things through instead of writing a big spec up front, which makes this a
 different path from spec-driven development. See [how the two differ](#how-it-differs-from-spec-driven-development).
@@ -50,19 +48,34 @@ and clearly. So far, my sessions haven't been expensive.
 
 ## The workflow
 
-![The workflow from setup and facts to direction, slice, and implement](../assets/img/cdd-workflow.png)
+```mermaid
+flowchart LR
+    start((start)) -->|build context| facts["<b>facts</b>"]
+    facts -->|evidence| direction["<b>direction</b>"]
+    direction -->|ask questions| facts
+    direction -->|hand off a direction| slice["<b>slice</b>"]
+    slice -->|incremental steps| implement["<b>implement</b>"]
+    implement --> done((end))
+    direction <-.->|challenge| vet["<b>vet</b>"]
+    implement <-.->|challenge| vet
+    classDef step fill:#88C0D0,stroke:#5E81AC,color:#2E3440
+    classDef helper fill:#4C566A,stroke:#81A1C1,color:#ECEFF4
+    class facts,direction,slice,implement step
+    class start,done,vet helper
+    linkStyle default stroke:#5E81AC
+```
 
 The loop between facts and direction is manual on purpose. I decide when there are enough facts. Direction won't hand
 off while a question is still open.
 
-| Skill     | I reach for it when                                         | Command                  |
-|-----------|-------------------------------------------------------------|--------------------------|
-| facts     | A decision depends on something I don't know for sure       | `/ai-factory:facts`      |
-| direction | There's a decision to make and I want to talk it through    | `/ai-factory:direction`  |
-| slice     | We agreed on a direction and I want small, reviewable steps | `/ai-factory:slice`      |
-| implement | A slice is ready to build                                   | `/ai-factory:implement`  |
-| vet       | I'm not sure a review comment or proposal is worth taking   | `/ai-factory:vet`        |
-| craft     | The work feels like it's drifting or getting too heavy      | `/ai-factory:craft`      |
+| Skill                   | Use it when                                                 |
+|-------------------------|-------------------------------------------------------------|
+| `/ai-factory:facts`     | A decision depends on something I don't know for sure       |
+| `/ai-factory:direction` | There's a decision to make and I want to talk it through    |
+| `/ai-factory:slice`     | We agreed on a direction and I want small, reviewable steps |
+| `/ai-factory:implement` | A slice is ready to build                                   |
+| `/ai-factory:vet`       | I'm not sure a review comment or proposal is worth taking   |
+| `/ai-factory:craft`     | The work feels like it's drifting or getting too heavy      |
 
 Facts uses the source map from [`/ai-factory:setup`](skills/setup.md) to know where to look.
 
