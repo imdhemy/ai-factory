@@ -14,7 +14,7 @@ AI Factory is a single plugin of composable AI skills, distributed to Claude Cod
 │   └── skills/<skill>/SKILL.md        # Skills
 ├── docs/skills/<skill>.md             # End-user skill docs
 ├── CLAUDE.md                          # Guidance loaded every session (not shipped)
-├── .claude/rules/                     # Scoped rules and their index (not shipped)
+├── .claude/rules/                     # Scoped rules (not shipped)
 └── .github/CONTRIBUTING.md            # Contributor guide
 ```
 
@@ -41,13 +41,13 @@ Each coding client discovers the plugin through its own marketplace file at the 
 
 ### Local AI instructions
 
-Only Claude Code is supported for working on this repository, through its native files, separate from the shipped plugin. `CLAUDE.md` holds guidance for every task. `.claude/rules/index.md` has no `paths` frontmatter, so it loads every session and maps paths and tasks to rules; the other rule files are scoped with `paths`. The index exists because a path-scoped rule may not load when a new file is created without first reading a matching one.
+Only Claude Code is supported for working on this repository, through its native files, separate from the shipped plugin. `CLAUDE.md` holds guidance for every task, including the rules table that maps paths and tasks to rules; the rule files in `.claude/rules/` are scoped with `paths`. The table exists because a path-scoped rule may not load when a new file is created without first reading a matching one.
 
 ## Invariants
 
 - Plugin name, version, and description stay in sync across both plugin manifests and both marketplaces.
 - Skills are agent-neutral.
 - Agent behavior (e.g. communication rules) is installed by setup skills writing marked blocks into the user's instruction files; the plugin ships no hooks.
-- Each rule's `paths` and `description` stay in sync with its row in `.claude/rules/index.md`.
+- Each rule's `paths` and `description` stay in sync with its row in the rules table in `CLAUDE.md`.
 - `CLAUDE.md` applies to every task; scoped rules apply when their path globs or `Read when` match.
 - Every skill has a doc page in `docs/skills/` and a row in the README usage table.
